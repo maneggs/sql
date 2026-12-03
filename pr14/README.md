@@ -3,11 +3,9 @@
 1. Сортировка с `NULL` в сортируемой колонке
 Запрос выводит список выдач, отсортированный по дате возврата `return_date`.
 
-```sql
 SELECT id, client_id, tool_id, return_date 
 FROM rentals
 ORDER BY return_date ASC;
-```
 
 Результат выполнения:
 
@@ -26,11 +24,9 @@ ORDER BY return_date ASC;
 2. Фильтрация по диапазону значений `BETWEEN`
 Запрос отбирает инструменты из каталога со стоимостью аренды от 200 до 800 рублей в сутки.
 
-```sql
 SELECT name, price_per_day 
 FROM tools
 WHERE price_per_day BETWEEN 200 AND 800;
-```
 
 Результат выполнения (5 строк):
 
@@ -47,13 +43,11 @@ WHERE price_per_day BETWEEN 200 AND 800;
 3. Составной поиск
 Запрос находит завершённые выдачи инструментов с ID `1` или `2`, по которым был оставлен залог от 1000 рублей.
 
-```sql
 SELECT * 
 FROM rentals
 WHERE (tool_id = 1 OR tool_id = 2) 
   AND deposit >= 1000 
   AND return_date IS NOT NULL;
-```
 
 Результат выполнения:
 
